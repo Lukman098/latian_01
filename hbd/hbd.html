@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akses Spesial untukku ❤️</title>
+    <style>
+        /* BASE STYLES & FONT */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fceabb 0%, #f8b5a7 100%);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.98);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            max-width: 90%;
+            width: 350px;
+            margin: 20px auto;
+            animation: slideIn 1.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Tampilan Login */
+        #login-page {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #login-page h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #880e4f;
+            margin-bottom: 20px;
+        }
+
+        #login-page input {
+            padding: 12px;
+            border: 2px solid #e91e63;
+            border-radius: 10px;
+            font-size: 1em;
+            text-align: center;
+        }
+
+        #login-page button {
+            padding: 12px 20px;
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+        }
+
+        #login-page button:hover {
+            background-color: #d81b60;
+        }
+
+        #error-message {
+            color: #d81b60;
+            font-weight: 600;
+            display: none;
+        }
+        
+        /* Tampilan HBD (Awalnya Tersembunyi) */
+        #hbd-content {
+            display: none; /* PENTING: Konten ini tersembunyi secara default */
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        /* FOTO BINGKAI TUNGGAL */
+        .photo-frame {
+            width: 180px; 
+            height: 180px;
+            border-radius: 50%; 
+            overflow: hidden;
+            margin: 20px auto;
+            border: 6px solid #e91e63;
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.9);
+            animation: popUp 1s ease-out forwards; 
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ANIMASI & TEKS */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes popUp {
+            from { transform: scale(0.8); }
+            to { transform: scale(1); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #880e4f; 
+            font-size: 3em; 
+            margin-bottom: 5px;
+            animation: colorShift 4s infinite alternate;
+        }
+
+        @keyframes colorShift {
+            0% { color: #880e4f; }
+            100% { color: #d81b60; }
+        }
+
+        h2 {
+            font-size: 1.2em;
+            color: #4a148c;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 1em;
+            line-height: 1.6;
+            margin-top: 15px;
+            color: #555;
+        }
+
+        .sender {
+            display: block;
+            margin-top: 25px;
+            font-weight: 700;
+            font-style: italic;
+            color: #e91e63;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 15px;
+            background-color: transparent;
+            opacity: 0;
+            animation: fall 10s infinite;
+            transform-style: preserve-3d;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotateX(0deg); opacity: 0.9; }
+            100% { transform: translateY(100vh) rotateX(1080deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="login-page">
+            <h2>Masukkan Kode Rahasia Kita</h2>
+            <input type="password" id="password-input" placeholder="Kode akses (Tanggal Jadian kita)" />
+            <button onclick="checkPassword()">Masuk</button>
+            <p id="error-message">Kode salah! Coba lagi, aku yakin kamu tahu kodenya 😉</p>
+        </div>
+        
+        <div id="hbd-content">
+            <h1>Happy Birthday, [Nama Pacar Anda]! ✨</h1>
+            <h2>Seluruh hatiku untukmu, hari ini dan selamanya.</h2>
+            
+            <div class="photo-frame">
+                <img src="foto.jpg" alt="Foto Kenangan Kita">
+            </div>
+            
+            <p>
+                Satu foto ini menyimpan ribuan kenangan manis yang kita lalui bersama. 
+                Aku berjanji akan terus membuat hidupmu penuh kebahagiaan dan tawa di setiap langkah.
+                Terima kasih telah hadir dan menjadi yang terbaik di hidupku.
+            </p>
+            <span class="sender">
+                Dari, Lukman paling ganteng yang mencintaimu ❤️
+            </span>
+        </div>
+    </div>
+
+    <script>
+        // *** BAGIAN INI SANGAT PENTING: GANTI 'Rahasia' DENGAN KATA SANDI ASLI ANDA ***
+        const CORRECT_PASSWORD = "030405"; 
+        // Contoh: Jika Anda ingin kodenya 'CintaSejati', ubah menjadi const CORRECT_PASSWORD = "CintaSejati";
+
+        function checkPassword() {
+            const input = document.getElementById('password-input').value.trim();
+            const loginPage = document.getElementById('login-page');
+            const hbdContent = document.getElementById('hbd-content');
+            const errorMessage = document.getElementById('error-message');
+
+            if (input === CORRECT_PASSWORD) {
+                // Login berhasil
+                loginPage.style.display = 'none';
+                hbdContent.style.display = 'block';
+                hbdContent.style.opacity = 1; // Paksa animasi fadeIn
+                errorMessage.style.display = 'none';
+                // Panggil confetti setelah berhasil
+                initConfetti(); 
+            } else {
+                // Login gagal
+                errorMessage.style.display = 'block';
+            }
+        }
+
+        // Script Confetti
+        function initConfetti() {
+            const colors = ['#e91e63', '#9c27b0', '#ffc107', '#4caf50', '#ff9800'];
+            const container = document.body;
+
+            for (let i = 0; i < 70; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = `${Math.random() * 10}s`;
+                confetti.style.animationDuration = `${7 + Math.random() * 5}s`;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                container.appendChild(confetti);
+            }
+        }
+    </script>
+
+</body>
+</html>
